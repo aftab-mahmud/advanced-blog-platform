@@ -1,0 +1,17 @@
+<h1>Blog Home</h1>
+
+<a href="/create/">Create Post</a>
+
+<hr>
+
+{% for post in posts %}
+    <h2>
+        <a href="/post/{{ post.slug }}/">
+            {{ post.title }}
+        </a>
+    </h2>
+
+    <p>{{ post.content|truncatewords:20 }}</p>
+
+    <hr>
+{% endfor %}

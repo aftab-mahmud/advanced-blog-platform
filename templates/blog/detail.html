@@ -1,0 +1,52 @@
+<h1>{{ post.title }}</h1>
+
+<p>Author: {{ post.author.username }}</p>
+<p>Views: {{ post.views }}</p>
+
+<hr>
+
+<p>{{ post.content }}</p>
+
+<hr>
+
+<h3>Reactions</h3>
+
+<a href="/react/{{ post.slug }}/like/">👍 Like</a>
+<a href="/react/{{ post.slug }}/love/">❤️ Love</a>
+<a href="/react/{{ post.slug }}/clap/">👏 Clap</a>
+
+<p>Total reactions: {{ post.reactions.count }}</p>
+
+<hr>
+
+<h3>Comments</h3>
+
+<form method="post" action="/comments/add/{{ post.slug }}/">
+    {% csrf_token %}
+    <textarea name="content"></textarea>
+    <button type="submit">Comment</button>
+</form>
+
+<hr>
+
+{% for comment in post.comments.all %}
+    <p>
+        <b>{{ comment.user.username }}</b>: {{ comment.content }}
+    </p>
+
+    <a href="/comments/reply/{{ comment.id }}/">Reply</a>
+
+    {% for reply in comment.replies.all %}
+        <p style="margin-left:30px;">
+            ↳ {{ reply.user.username }}: {{ reply.content }}
+        </p>
+    {% endfor %}
+
+    <hr>
+{% endfor %}
+
+<h3>Recommended Posts</h3>
+
+{% for p in recommended %}
+    <a href="/post/{{ p.slug }}/">{{ p.title }}</a><br>
+{% endfor %}
